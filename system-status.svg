@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="340" viewBox="0 0 900 340" role="img" aria-labelledby="ss-title ss-desc">
+  <title id="ss-title">LEMURADAM // System Status Terminal</title>
+  <desc id="ss-desc">Animated NOC terminal card: operator status, active focus NETWORKING // TELEMETRY // DEV, iLO cluster health, link signal bars, throughput sparkline and a blinking cursor.</desc>
+
+  <defs>
+    <clipPath id="ss-card"><rect width="900" height="340" rx="8"/></clipPath>
+    <pattern id="ss-crt" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect width="4" height="1" fill="#ffffff" fill-opacity="0.018"/>
+    </pattern>
+    <linearGradient id="ss-scan" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#00f0ff" stop-opacity="0"/>
+      <stop offset="1" stop-color="#00f0ff" stop-opacity="0.12"/>
+    </linearGradient>
+    <linearGradient id="ss-area" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#00f0ff" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#00f0ff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <style>
+    .mono{font-family:'JetBrains Mono','Fira Code','SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace}
+    .ln{animation:in .45s ease-out both}
+    @keyframes in{from{opacity:0;transform:translateX(-8px)}to{opacity:1;transform:translateX(0)}}
+    .d1{animation-delay:.2s}.d2{animation-delay:.6s}.d3{animation-delay:.9s}.d4{animation-delay:1.2s}.d5{animation-delay:1.5s}
+    .d6{animation-delay:1.8s}.d7{animation-delay:2.1s}.d8{animation-delay:2.4s}.d9{animation-delay:2.8s}
+    .cur{animation:blink 1s steps(1) infinite}
+    @keyframes blink{50%{fill-opacity:0}}
+    .pulse{animation:pulse 1.6s ease-in-out infinite}
+    @keyframes pulse{0%,100%{opacity:1}50%{opacity:.2}}
+    .bar{transform-box:fill-box;transform-origin:50% 100%;animation:eq 1.4s ease-in-out infinite alternate}
+    @keyframes eq{from{transform:scaleY(.3)}to{transform:scaleY(1)}}
+    .spark{stroke-dasharray:420;animation:draw 4s ease-out infinite}
+    @keyframes draw{0%{stroke-dashoffset:420}60%,100%{stroke-dashoffset:0}}
+    .node{animation:node 5s linear infinite}
+    @keyframes node{0%,100%{stroke:#30363d}6%{stroke:#00f0ff}20%{stroke:#30363d}}
+    .scan{animation:scan 6s linear infinite}
+    @keyframes scan{from{transform:translateY(-60px)}to{transform:translateY(340px)}}
+  </style>
+
+  <g clip-path="url(#ss-card)">
+    <rect width="900" height="340" fill="#0d1117"/>
+
+    <!-- title bar -->
+    <rect width="900" height="36" fill="#161b22"/>
+    <line x1="0" y1="36.5" x2="900" y2="36.5" stroke="#30363d"/>
+    <rect x="16" y="13" width="10" height="10" fill="#ff0055"/>
+    <rect x="32" y="13" width="10" height="10" fill="#30363d"/>
+    <rect x="48" y="13" width="10" height="10" fill="#00f0ff"/>
+    <text x="450" y="23" text-anchor="middle" class="mono" font-size="12" fill="#8b949e" xml:space="preserve">lemuradam@aleron-noc: ~/telemetry  —  tty0</text>
+    <circle class="pulse" cx="836" cy="18" r="4" fill="#ff0055"/>
+    <text x="884" y="22" text-anchor="end" class="mono" font-size="11" font-weight="700" fill="#ff0055" letter-spacing="1">LIVE</text>
+
+    <!-- terminal output -->
+    <g class="mono" font-size="13">
+      <text class="ln d1" x="24" y="68" xml:space="preserve"><tspan fill="#00f0ff">lemuradam@aleron-noc</tspan><tspan fill="#8b949e">:</tspan><tspan fill="#ff0055">~</tspan><tspan fill="#8b949e">$ </tspan><tspan fill="#e6edf3">./sysstat --operator lemuradam -v</tspan></text>
+      <text class="ln d2" x="24" y="95" xml:space="preserve"><tspan fill="#00f0ff">[ OK ]</tspan><tspan fill="#6e7681"> operator ........ </tspan><tspan fill="#e6edf3">MEHMET MÜCAHİT KOÇ</tspan></text>
+      <text class="ln d3" x="24" y="122" xml:space="preserve"><tspan fill="#00f0ff">[ OK ]</tspan><tspan fill="#6e7681"> alias ........... </tspan><tspan fill="#e6edf3">LEMURADAM // ALERON SOFTWARE</tspan></text>
+      <text class="ln d4" x="24" y="149" xml:space="preserve"><tspan fill="#00f0ff">[ OK ]</tspan><tspan fill="#6e7681"> role ............ </tspan><tspan fill="#e6edf3">FIELD IT // HOSPITAL-GRADE INFRA</tspan></text>
+      <text class="ln d5" x="24" y="176" xml:space="preserve"><tspan fill="#00f0ff">[ OK ]</tspan><tspan fill="#6e7681"> active_focus .... </tspan><tspan fill="#00f0ff" font-weight="700">NETWORKING</tspan><tspan fill="#ff0055"> // </tspan><tspan fill="#00f0ff" font-weight="700">TELEMETRY</tspan><tspan fill="#ff0055"> // </tspan><tspan fill="#00f0ff" font-weight="700">DEV</tspan></text>
+      <text class="ln d6" x="24" y="203" xml:space="preserve"><tspan fill="#00f0ff">[ OK ]</tspan><tspan fill="#6e7681"> ilo_cluster ..... </tspan><tspan fill="#e6edf3">5/5 NODES REPORTING</tspan></text>
+      <text class="ln d7" x="24" y="230" xml:space="preserve"><tspan fill="#00f0ff">[ OK ]</tspan><tspan fill="#6e7681"> uptime .......... </tspan><tspan fill="#e6edf3">24/7 ON-CALL // FIELD-READY</tspan></text>
+      <text class="ln d8" x="24" y="257" xml:space="preserve"><tspan fill="#ff0055">[LOAD]</tspan><tspan fill="#6e7681"> transition ...... </tspan><tspan fill="#e6edf3">SOFTWARE → NETWORK ENGINEERING</tspan></text>
+      <text class="ln d9" x="24" y="284" xml:space="preserve"><tspan fill="#00f0ff">lemuradam@aleron-noc</tspan><tspan fill="#8b949e">:</tspan><tspan fill="#ff0055">~</tspan><tspan fill="#8b949e">$ </tspan><tspan class="cur" fill="#00f0ff">█</tspan></text>
+    </g>
+
+    <line x1="572" y1="52" x2="572" y2="290" stroke="#30363d" stroke-dasharray="3 4"/>
+
+    <!-- right panel: link signal -->
+    <g class="mono" font-size="10.5" letter-spacing="1">
+      <text x="592" y="64" fill="#8b949e">LINK // SIGNAL</text>
+      <text x="876" y="64" text-anchor="end" fill="#00f0ff" font-weight="700">[UP]</text>
+      <text x="592" y="154" fill="#8b949e">THROUGHPUT // PKT/S</text>
+      <text x="876" y="154" text-anchor="end" fill="#ff0055">▲▼</text>
+      <text x="592" y="234" fill="#8b949e">ILO_CLUSTER // HEALTH</text>
+      <text x="876" y="234" text-anchor="end" fill="#00f0ff" font-weight="700">5/5</text>
+    </g>
+
+    <g fill="#00f0ff">
+      <rect class="bar" style="animation-delay:0s"    x="592" y="108" width="14" height="22"/>
+      <rect class="bar" style="animation-delay:.13s"  x="616" y="96"  width="14" height="34"/>
+      <rect class="bar" style="animation-delay:.26s"  x="640" y="102" width="14" height="28"/>
+      <rect class="bar" style="animation-delay:.39s"  x="664" y="86"  width="14" height="44"/>
+      <rect class="bar" style="animation-delay:.52s"  x="688" y="92"  width="14" height="38"/>
+      <rect class="bar" style="animation-delay:.65s"  x="712" y="80"  width="14" height="50"/>
+      <rect class="bar" style="animation-delay:.78s"  x="736" y="100" width="14" height="30"/>
+      <rect class="bar" style="animation-delay:.91s"  x="760" y="88"  width="14" height="42"/>
+      <rect class="bar" style="animation-delay:1.04s" x="784" y="104" width="14" height="26"/>
+      <rect class="bar" style="animation-delay:1.17s" x="808" y="94"  width="14" height="36"/>
+      <rect class="bar" style="animation-delay:1.3s"  x="832" y="84"  width="14" height="46"/>
+      <rect class="bar" style="animation-delay:1.43s" x="856" y="98"  width="14" height="32" fill="#ff0055"/>
+    </g>
+    <line x1="592" y1="134.5" x2="876" y2="134.5" stroke="#30363d"/>
+
+    <!-- throughput sparkline -->
+    <polygon points="592,212 592,196 604,190 616,193 628,182 640,186 652,175 664,180 676,170 688,184 700,178 712,188 724,172 736,166 748,176 760,169 772,182 784,174 796,186 808,178 820,168 832,174 844,163 856,171 868,166 876,170 876,212" fill="url(#ss-area)"/>
+    <polyline points="592,196 604,190 616,193 628,182 640,186 652,175 664,180 676,170 688,184 700,178 712,188 724,172 736,166 748,176 760,169 772,182 784,174 796,186 808,178 820,168 832,174 844,163 856,171 868,166 876,170" fill="none" stroke="#00f0ff" stroke-opacity="0.2" stroke-width="1.5"/>
+    <polyline class="spark" points="592,196 604,190 616,193 628,182 640,186 652,175 664,180 676,170 688,184 700,178 712,188 724,172 736,166 748,176 760,169 772,182 784,174 796,186 808,178 820,168 832,174 844,163 856,171 868,166 876,170" fill="none" stroke="#00f0ff" stroke-width="1.8" stroke-linejoin="round"/>
+    <circle class="pulse" cx="876" cy="170" r="3" fill="#ff0055"/>
+    <line x1="592" y1="212.5" x2="876" y2="212.5" stroke="#30363d"/>
+
+    <!-- iLO node grid -->
+    <g class="mono" font-size="10" text-anchor="middle">
+      <rect class="node" style="animation-delay:0s" x="592.5" y="244.5" width="50" height="34" fill="#0a0d12" stroke="#30363d"/>
+      <rect class="node" style="animation-delay:1s" x="651" y="244.5" width="50" height="34" fill="#0a0d12" stroke="#30363d"/>
+      <rect class="node" style="animation-delay:2s" x="709.5" y="244.5" width="50" height="34" fill="#0a0d12" stroke="#30363d"/>
+      <rect class="node" style="animation-delay:3s" x="768" y="244.5" width="50" height="34" fill="#0a0d12" stroke="#30363d"/>
+      <rect class="node" style="animation-delay:4s" x="826" y="244.5" width="50" height="34" fill="#0a0d12" stroke="#30363d"/>
+      <g fill="#8b949e"><text x="617.5" y="258">N1</text><text x="676" y="258">N2</text><text x="734.5" y="258">N3</text><text x="793" y="258">N4</text><text x="851" y="258">N5</text></g>
+      <g fill="#00f0ff" font-weight="700"><text x="617.5" y="272">OK</text><text x="676" y="272">OK</text><text x="734.5" y="272">OK</text><text x="793" y="272">OK</text><text x="851" y="272">OK</text></g>
+    </g>
+
+    <!-- footer -->
+    <rect x="0" y="302" width="900" height="38" fill="#0a0d12"/>
+    <line x1="0" y1="302.5" x2="900" y2="302.5" stroke="#30363d"/>
+    <text x="24" y="325" class="mono" font-size="11" fill="#6e7681" letter-spacing="1" xml:space="preserve">PID 0x4C454D<tspan fill="#ff0055">  ::  </tspan>SHELL /bin/bash<tspan fill="#ff0055">  ::  </tspan>LINK UP<tspan fill="#ff0055">  ::  </tspan>VECTOR NET &gt; INFRA &gt; DEV</text>
+    <text x="876" y="325" text-anchor="end" class="mono" font-size="11" fill="#00f0ff" letter-spacing="1">github.com/Lemuradam</text>
+
+    <rect width="900" height="340" fill="url(#ss-crt)"/>
+    <g class="scan"><rect x="0" y="0" width="900" height="60" fill="url(#ss-scan)"/></g>
+  </g>
+  <rect x="0.5" y="0.5" width="899" height="339" rx="8" fill="none" stroke="#30363d"/>
+</svg>
